@@ -1,0 +1,240 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIE ROLEPLAY | EMS RECRUITMENT</title><style>:root{--navy:#0a3a7a;--cyan:#00a7c4;--bg:#eef3f7;--ink:#142433}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 "Segoe UI",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:4px solid var(--cyan);position:sticky;top:0;z-index:2}
+.brand{cursor:pointer;color:var(--navy);font-weight:800;text-decoration:none}.brand b{color:var(--cyan)}.brand small{display:block;font-size:.72rem}
+main{max-width:760px;margin:auto;padding:20px 16px}h1,h2{color:var(--navy);line-height:1.3}p{white-space:pre-line}
+.hero,.card{background:#fff;border-radius:14px;padding:32px 20px;text-align:center}
+svg{width:100%;max-height:50px;fill:none;stroke:var(--cyan);stroke-width:2}path{stroke-dasharray:600;animation:ecg 2.5s ease-out}@keyframes ecg{from{stroke-dashoffset:600}}
+button,.btn{font:inherit;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn{background:var(--navy);color:#fff}button:disabled{opacity:.4}
+label{display:block;margin:18px 0 6px;font-weight:600}
+textarea{width:100%;min-height:96px;font:inherit;padding:10px;border:1px solid #b8c8d6;border-radius:8px}textarea:focus{outline:3px solid var(--cyan)}textarea.miss{border:2px solid #c62828}
+.bar{height:10px;background:#d3dee8;border-radius:5px}.bar i{display:block;height:100%;width:0;background:var(--cyan);border-radius:5px;transition:width .3s}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.note{font-size:.85rem;color:#526576}
+#warn{position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;background:#fff;border:3px solid #c62828;border-radius:12px;padding:14px;z-index:3}
+#code{font-size:1.7rem;color:var(--cyan);display:block}footer{text-align:center;padding:24px;color:var(--navy)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sheet{background:#fff;padding:18px 12px;border:1px solid #b8c8d6;margin-bottom:16px}.dh{display:flex;justify-content:space-between;gap:12px;text-align:center;font-size:.85rem}.dh b{flex:1}.dh span{font-weight:400}
+.tag{display:inline-block;border:1px solid #111;padding:2px 8px;margin:10px 0}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.8rem}td,th{border:1px solid #111;padding:6px;vertical-align:top;overflow-wrap:anywhere}
+input:not([type=radio]),select{width:100%;font:inherit;padding:8px;border:1px solid #b8c8d6;border-radius:6px}.opt{font-weight:400;margin:4px 0}.miss{outline:2px solid #c62828}
+.clock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:8px 14px;background:#fff;border-top:3px solid var(--cyan);z-index:2}.clock .bar{flex:1}#v-app{padding-bottom:50px}#warn{bottom:60px}
+</style></head><body>
+<header><a class="brand" data-go="home"><b>✚</b> VIE ROLEPLAY<small data-t="hosp"></small></a><button id="lang"></button></header>
+<main><div id="v-home"><section class="hero"><h1 data-t="title"></h1><p>Emergency Medical Services Recruitment</p><svg viewBox="0 0 300 40" aria-hidden="true"><path d="M0 20H90l10-12 12 26 12-34 12 28 8-8H300"/></svg><button type="button" class="btn" data-go="app" data-t="apply"></button></section><h2 data-t="h1"></h2><p data-t="p1"></p><h2 data-t="h2"></h2><p data-t="p2"></p><h2 data-t="h3"></h2><p data-t="p3"></p><h2 data-t="h4"></h2><p data-t="p4"></p><button type="button" class="btn" data-go="app" data-t="apply"></button></div><div id="v-app" hidden><div id="exam"></div><button id="check" data-t="check"></button> <button id="send" class="btn" data-t="send"></button><p class="note" data-t="privacy"></p><div class="clock"><b id="time"></b><div class="bar"><i id="fill"></i></div><span id="stat"></span></div></div><div id="v-done" hidden><section class="card"><h1 data-t="ok"></h1><h2 data-t="ok2"></h2><p data-t="codeL"></p><strong id="code"></strong><p data-t="ok3"></p><button type="button" class="btn" data-go="home" data-t="home"></button></section></div></main><div id="warn" role="alert" hidden><p id="wtext"></p><button id="wclose">OK</button></div><footer>VIE ROLEPLAY HOSPITAL</footer>
+<script>onerror=(m,s,l)=>{const p=document.createElement("p");p.textContent="Lỗi: "+m+" (dòng "+l+")";document.body.prepend(p)}</script>
+<script>
+(()=>{
+const Q=[
+['Họ và tên OOC của bạn là gì?','What is your OOC full name?'],
+['Bạn bao nhiêu tuổi? Ngày/tháng/năm sinh?','What is your age and date of birth?'],
+['Bạn thường online vào những khung giờ nào trong ngày?','What time are you usually online?'],
+['Tên User Discord của bạn là gì?','What is your Discord username?'],
+['Tên nhân vật IC của bạn là gì?',"What is your IC character's name?"],
+['Bạn đã sinh sống và hoạt động trong thành phố VIE ROLEPLAY được bao lâu?','How long have you lived and played in VIE ROLEPLAY?'],
+['Bạn đã từng tham gia làm việc tại Bệnh Viện hoặc đảm nhận công việc EMS ở thành phố khác chưa?','Have you ever worked at a hospital or served as EMS in another city?'],
+['Bạn có đam mê với công việc cứu thương, hỗ trợ và chăm sóc người dân trong thành phố không? Vì sao?','Are you passionate about emergency medical services and helping citizens? Why?'],
+['Bạn có mong muốn gắn bó lâu dài và phát triển sự nghiệp EMS tại Bệnh Viện VIE ROLEPLAY không?','Do you want to stay long-term and develop your EMS career at VIE ROLEPLAY Hospital?'],
+['Bạn hãy giải thích khái niệm Meta Gaming (MG) và đưa ra một ví dụ.','Explain Meta Gaming (MG) and provide an example.'],
+['Power Gaming (PG) là gì? Hãy nêu một tình huống vi phạm PG.','What is Power Gaming (PG)? Give an example of a PG violation.'],
+['Revenge Killing (RK) là gì? Khi bị người khác hạ gục, bạn cần tuân thủ những quy định Roleplay nào?','What is Revenge Killing (RK)? What roleplay rules must you follow after being knocked down?'],
+['Combat Logging là gì? Tại sao người chơi không được thoát game khi đang trong tình huống Roleplay?','What is Combat Logging? Why must players not disconnect during an active roleplay situation?'],
+['Khi đang trong ca trực, một người dân gọi cấp cứu, bạn cần thực hiện những bước nào?','What steps should you take when a citizen requests emergency assistance during your shift?'],
+['Nhân viên EMS có được sử dụng xe cứu thương vào mục đích cá nhân không? Vì sao?','Can EMS personnel use an ambulance for personal purposes? Why?'],
+['Khi đang làm nhiệm vụ, bạn phát hiện đồng nghiệp có hành vi vi phạm nội quy Bệnh Viện, bạn sẽ xử lý như thế nào?','What would you do if you discovered a colleague violating hospital regulations?'],
+['Khi có nhiều cuộc gọi cấp cứu cùng lúc, bạn sẽ ưu tiên và phối hợp xử lý như thế nào?','How would you prioritize and coordinate multiple emergency calls at the same time?'],
+['Bạn nhận được cuộc gọi cấp cứu tại một khu vực đang xảy ra xung đột giữa nhiều người. Bạn sẽ xử lý tình huống như thế nào để đảm bảo an toàn cho bản thân và bệnh nhân?',"You receive an emergency call in an area where multiple people are involved in a conflict. How would you handle the situation while ensuring your safety and the patient's safety?"],
+['Khi đến hiện trường, bạn phát hiện bệnh nhân đang bị thương nhưng những người xung quanh liên tục gây cản trở quá trình cứu chữa. Bạn sẽ làm gì?','When arriving at the scene, you find an injured patient, but people nearby keep interfering with the treatment. What would you do?'],
+['Một người dân yêu cầu bạn chữa trị miễn phí nhưng có thái độ xúc phạm và đe dọa nhân viên EMS. Bạn sẽ giải quyết như thế nào?','A citizen requests free treatment but insults and threatens EMS personnel. How would you handle the situation?'],
+['Trong quá trình trực, bạn gặp một tình huống cấp cứu nghiêm trọng vượt quá khả năng xử lý của mình. Bạn sẽ làm gì để đảm bảo quy trình Roleplay và trách nhiệm của một nhân viên EMS?','During your shift, you encounter a serious emergency beyond your abilities. What would you do to maintain proper roleplay procedures and fulfill your responsibilities as EMS personnel?']];
+const T={vi:{
+hosp:'BỆNH VIỆN VIE ROLEPLAY',title:'HỆ THỐNG TUYỂN DỤNG NHÂN VIÊN EMS',apply:'ĐĂNG KÝ NGAY',
+h1:'Công việc EMS',p1:'Tiếp nhận cuộc gọi cấp cứu, sơ cứu, vận chuyển và chăm sóc người dân trong thành phố.',
+h2:'Cơ hội tại Bệnh Viện',p2:'Làm việc cùng đội ngũ y tế, rèn luyện kỹ năng Roleplay và phát triển sự nghiệp EMS lâu dài.',
+h3:'Điều kiện ứng tuyển',p3:'Nắm vững luật Roleplay và luật Bệnh Viện.\nCó tinh thần trách nhiệm, thái độ đúng mực.\nOnline đều đặn và trả lời đầy đủ 21 câu hỏi.',
+h4:'Quy trình xét duyệt',p4:'1. Nộp đơn trực tuyến.\n2. Ban Quản Lý xem xét hồ sơ.\n3. Ban Quản Lý thông báo kết quả.',
+back:'QUAY LẠI',next:'TIẾP THEO',check:'KIỂM TRA ĐƠN',send:'GỬI ĐƠN TUYỂN DỤNG',ph:'Nhập câu trả lời của bạn (tối đa 1000 ký tự)...',
+secs:['Phần I: Thông tin cá nhân','Phần II: Thông tin Roleplay','Phần III: Luật Roleplay cơ bản','Phần IV: Luật Bệnh Viện','Phần V: Tình huống Roleplay'],
+stat:(p,n)=>`Phần ${p}/5. Đã hoàn thành ${n}/21 câu (${Math.round(n/.21)}%), còn thiếu ${21-n} câu.`,
+privacy:'Chính sách dữ liệu: câu trả lời, loại thiết bị và lịch sử sự kiện (dán, chuyển tab, rời cửa sổ, phím chụp màn hình) được lưu và gửi cho Ban Quản Lý qua Discord để xét duyệt. Bản nháp được lưu trên trình duyệt này. Không nhập mật khẩu hay giấy tờ tùy thân.',
+full:'Đơn đã đủ 21 câu.',miss:'Vui lòng trả lời các câu còn thiếu (ô viền đỏ).',confirm:'Xác nhận gửi đơn tuyển dụng?',
+fail:'Chưa gửi được đơn. Câu trả lời vẫn được giữ, vui lòng thử lại.',spam:'Bạn gửi quá nhiều lần. Vui lòng thử lại sau.',dup:'Nhân vật này đã có hồ sơ đang chờ xét duyệt.',
+COPY_PASTE:'⚠️ CẢNH BÁO VI PHẠM!\n\nHệ thống phát hiện bạn vừa thực hiện thao tác dán văn bản vào câu trả lời.\n\nSự kiện này đã được ghi nhận vào lịch sử vi phạm của hồ sơ tuyển dụng.\n\nVui lòng tự viết câu trả lời của mình.',
+SCREEN_CAPTURE_EVENT:'⚠️ CẢNH BÁO!\n\nHệ thống phát hiện một sự kiện liên quan đến chụp màn hình hoặc ghi màn hình.\n\nSự kiện đã được ghi nhận vào lịch sử hoạt động của đơn tuyển dụng.',
+TAB_SWITCH:'⚠️ Bạn vừa rời khỏi trang tuyển dụng. Hoạt động này đã được ghi nhận.',PAGE_BLUR:'⚠️ Bạn vừa rời khỏi cửa sổ trình duyệt. Hoạt động này đã được ghi nhận.',
+ok:'🎉 CHÚC MỪNG!',ok2:'ĐƠN TUYỂN DỤNG CỦA BẠN ĐÃ ĐƯỢC GỬI THÀNH CÔNG!',codeL:'Mã đơn tuyển dụng:',ok3:'Hồ sơ của bạn đã được chuyển đến Ban Quản Lý Bệnh Viện VIE ROLEPLAY.\nTrạng thái: ĐANG CHỜ XÉT DUYỆT.\nVui lòng chờ kết quả từ Ban Quản Lý.\nCảm ơn bạn đã quan tâm và đăng ký tham gia Bệnh Viện VIE ROLEPLAY!',home:'VỀ TRANG CHỦ'},
+en:{
+hosp:'VIE ROLEPLAY HOSPITAL',title:'EMS STAFF RECRUITMENT SYSTEM',apply:'APPLY NOW',
+h1:'The EMS role',p1:'Answer emergency calls, give first aid, transport and care for citizens.',
+h2:'Opportunities at the Hospital',p2:'Work with a medical team, sharpen your roleplay and build a long-term EMS career.',
+h3:'Requirements',p3:'Know the roleplay and hospital rules.\nBe responsible and respectful.\nBe online regularly and answer all 21 questions.',
+h4:'Review process',p4:'1. Submit the online application.\n2. Management reviews it.\n3. Management announces the result.',
+back:'BACK',next:'NEXT',check:'CHECK APPLICATION',send:'SUBMIT APPLICATION',ph:'Type your answer (max 1000 characters)...',
+secs:['Part I: Personal information','Part II: Roleplay information','Part III: Basic roleplay rules','Part IV: Hospital rules','Part V: Roleplay scenarios'],
+stat:(p,n)=>`Part ${p}/5. ${n}/21 answered (${Math.round(n/.21)}%), ${21-n} remaining.`,
+privacy:'Data policy: your answers, device type and event history (paste, tab switch, window blur, screenshot key) are stored and sent to Management via Discord for review. A draft is kept in this browser. Do not enter passwords or ID documents.',
+full:'All 21 questions are answered.',miss:'Please answer the missing questions (red boxes).',confirm:'Submit your application?',
+fail:'The application was not sent. Your answers are kept, please try again.',spam:'Too many attempts. Please try later.',dup:'This character already has a pending application.',
+COPY_PASTE:'⚠️ VIOLATION WARNING!\n\nThe system detected a text-pasting action in your answer.\n\nThis event has been recorded in your application violation history.\n\nPlease write your own answers.',
+SCREEN_CAPTURE_EVENT:'⚠️ WARNING!\n\nA detectable screenshot or screen-recording related event has been detected.\n\nThis event has been recorded in your application activity history.',
+TAB_SWITCH:'⚠️ You left the recruitment page. This activity has been recorded.',PAGE_BLUR:'⚠️ You left the browser window. This activity has been recorded.',
+ok:'🎉 CONGRATULATIONS!',ok2:'YOUR APPLICATION HAS BEEN SUBMITTED!',codeL:'Application code:',ok3:'Your application has been passed to VIE ROLEPLAY Hospital Management.\nStatus: PENDING REVIEW.\nPlease wait for the result.\nThank you for applying to VIE ROLEPLAY Hospital!',home:'BACK TO HOME'}};
+const API='PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE'; // Google Apps Script Web App URL ending in /exec
+Q.push(["Bạn mong muốn đảm nhận vai trò gì trong Bệnh Viện và vì sao?", "What role do you want at the Hospital, and why?"],
+["Khi không thể tiếp tục ca trực, bạn nên làm gì?", "What should you do if you cannot finish your shift?"],
+["Nhân viên EMS được tỏ thái độ khó chịu với người dân khi đang mệt.", "EMS staff may be rude to citizens when tired."],
+["Hành vi nào là Meta Gaming (MG)?", "Which action is Meta Gaming (MG)?"],
+["VDM là dùng phương tiện đâm người khác khi không có lý do Roleplay hợp lý.", "VDM means running people over without a valid roleplay reason."],
+["Fear RP là gì? Hãy nêu một ví dụ.", "What is Fear RP? Give an example."],
+["Khi đến hiện trường, việc đầu tiên cần làm là gì?", "What do you do first at a scene?"],
+["EMS được mang vũ khí và tham gia giao tranh trong ca trực.", "EMS may carry weapons and join fights on duty."],
+["Bạn sẽ bảo mật thông tin bệnh nhân như thế nào?", "How will you keep patient information confidential?"],
+["Một người bất tỉnh và một người trầy tay, bạn ưu tiên ai?", "One person is unconscious, another has a scratched hand. Who comes first?"],
+["Khi đông bệnh nhân, EMS được ưu tiên chữa cho bạn bè trước người bị thương nặng.", "When busy, EMS may treat friends before the badly injured."],
+["Đang chở bệnh nhân về Bệnh Viện thì bị một nhóm người chặn xe, bạn xử lý thế nào?", "A group blocks your ambulance while you carry a patient. What do you do?"]);
+const PARTS=[['KIẾN THỨC VÀ ĐỊNH HƯỚNG ROLEPLAY','Roleplay background',[2,5,6,7,8,21,22,23]],['LUẬT ROLEPLAY CƠ BẢN','Basic roleplay rules',[9,10,11,12,24,25,26]],['LUẬT BỆNH VIỆN','Hospital rules',[13,14,15,16,27,28,29]],['TÌNH HUỐNG ROLEPLAY','Roleplay scenarios',[17,18,19,20,30,31,32]]];
+// Kiểu câu hỏi (mặc định tự luận): {type:'fill'} | {type:'tf'} | {type:'mc',options:['..','..','..','..']}
+const SPECIAL={2:{type:'fill'}};
+SPECIAL[22]={"type": "mc", "options": ["Thoát game ngay", "Báo cấp trên và bàn giao công việc", "Lặng lẽ rời đi", "Nhờ người dân trực thay"], "en": ["Quit the game at once", "Report to a superior and hand over", "Leave quietly", "Ask a citizen to cover"]};
+SPECIAL[23]={"type": "tf"};
+SPECIAL[24]={"type": "mc", "options": ["Dùng tin nghe trên Discord để tìm người trong game", "Gọi EMS bằng điện thoại trong game", "Hỏi đường người dân trong game", "Lái xe cứu thương khi đang trực"], "en": ["Using Discord information to find someone in game", "Calling EMS with the in-game phone", "Asking a citizen for directions", "Driving an ambulance on duty"]};
+SPECIAL[25]={"type": "tf"};
+SPECIAL[27]={"type": "mc", "options": ["Chữa trị ngay", "Quan sát, đánh giá an toàn hiện trường", "Thu viện phí", "Quay video hiện trường"], "en": ["Treat immediately", "Check that the scene is safe", "Collect the fee", "Film the scene"]};
+SPECIAL[28]={"type": "tf"};
+SPECIAL[30]={"type": "mc", "options": ["Người trầy tay", "Người bất tỉnh", "Người gọi trước", "Người quen của bạn"], "en": ["The scratched hand", "The unconscious person", "Whoever called first", "Your friend"]};
+SPECIAL[31]={"type": "tf"};
+const FIELDS=[['name','Họ và tên thí sinh','Full name'],['ic','Tên nhân vật trong game (IC)','In-game name (IC)'],['gender','Giới tính','Gender'],['age','Độ tuổi','Age'],['discord','Tên người dùng Discord','Discord username'],['ok','Xác nhận thông tin khai báo là chính xác và có thật (Có/Không)','I confirm the information is true (Yes/No)']];
+const TYPES={COPY_PASTE:'Dán văn bản',SCREEN_CAPTURE_EVENT:'Sự kiện chụp màn hình',TAB_SWITCH:'Chuyển tab',PAGE_BLUR:'Rời khỏi cửa sổ',BULK_INPUT:'Chèn nhiều chữ một lần (nghi dán)',COPY_QUESTION:'Copy câu hỏi',SELECT_QUESTION:'Bôi đen câu hỏi'};
+Object.assign(T.vi,{BULK_INPUT:'⚠️ Hệ thống phát hiện nhiều chữ được chèn cùng lúc. Sự kiện đã được ghi nhận.',COPY_QUESTION:'⚠️ CẢNH BÁO! Bạn vừa sao chép câu hỏi. Hành vi này đã được ghi nhận.',SELECT_QUESTION:'⚠️ Bạn vừa bôi đen câu hỏi. Hành vi này đã được ghi nhận.'});
+Object.assign(T.en,{BULK_INPUT:'⚠️ A large block of text was inserted at once. This has been recorded.',COPY_QUESTION:'⚠️ WARNING! You copied a question. This has been recorded.',SELECT_QUESTION:'⚠️ You selected a question. This has been recorded.'});
+T.vi.privacy+=' Web cũng ghi nhận việc bôi đen, sao chép câu hỏi và chèn nhiều chữ một lần.';T.en.privacy+=' Selecting or copying questions and bulk text insertion are also recorded.';
+Object.assign(T.vi,{hosp:'BỆNH VIỆN THÀNH PHỐ – VIE ROLEPLAY',title:'THI TUYỂN DỤNG NHÂN SỰ EMS',apply:'BẮT ĐẦU KIỂM TRA',p3:'Khai báo thông tin và hoàn thành 29 câu hỏi trong 50 phút.',p4:'1. Làm bài trực tuyến.\n2. Giám khảo chấm bài trên Discord.\n3. Ban Quản Lý thông báo kết quả.',ok2:'BÀI THI CỦA BẠN ĐÃ ĐƯỢC NỘP THÀNH CÔNG!',codeL:'Mã bài thi:',send:'NỘP BÀI THI',confirm:'BẤM LẦN NỮA ĐỂ XÁC NHẬN NỘP',miss:'Còn mục chưa hoàn thành (viền đỏ).',fail:'Chưa nộp được bài. Bài làm vẫn được giữ, hãy bấm nộp lại.',wait:'Đang xuất ảnh và gửi bài...',over:'⏰ Đã hết 50 phút! Bài thi được khóa và hệ thống đang tự động nộp, kể cả câu chưa trả lời.',noapi:'Web chưa được cài đặt địa chỉ nhận bài. Hãy báo Ban Quản Lý.'});
+Object.assign(T.en,{hosp:'CITY HOSPITAL – VIE ROLEPLAY',title:'EMS RECRUITMENT EXAM',apply:'START THE EXAM',p3:'Declare your details and answer 29 questions in 50 minutes.',p4:'1. Take the exam online.\n2. Examiners grade it on Discord.\n3. Management announces the result.',ok2:'YOUR EXAM HAS BEEN SUBMITTED!',codeL:'Exam code:',send:'SUBMIT EXAM',confirm:'CLICK AGAIN TO CONFIRM',miss:'Some items are incomplete (red border).',fail:'Not submitted. Your answers are kept, please submit again.',wait:'Creating images and sending...',over:'⏰ The 50-minute limit has ended. Your exam is locked and being submitted automatically, including unanswered questions.',noapi:'The receiving address is not set up. Tell Management.'});
+const $=id=>document.getElementById(id),KEY='ems-exam1';
+const fresh=()=>({f:{},a:{},v:[],end:0,durationVersion:50,id:Date.now().toString(36)+Math.random().toString(36).slice(2,12)});
+let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
+d||=fresh();
+// Chuyển phiên thi cũ từ 30 lên 50 phút: cộng thêm 20 phút vào hạn nộp đã lưu.
+if(d.durationVersion!==50){if(d.end)d.end+=20*60*1000;d.durationVersion=50;try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}}
+let L='vi',page='home',cur=0,marked=false,armed=false,sending=false,locked=false,away=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+const say=k=>{$('wtext').textContent=T[L][k];$('warn').hidden=false};
+const ORDER=PARTS.flatMap(p=>p[2]);
+const val=k=>String((k[0]==='f'?d.f[k.slice(2)]:d.a[k.slice(2)])||'');
+const keys=()=>[...FIELDS.map(x=>'f:'+x[0]),...ORDER.map(i=>'a:'+i)];
+function control(k){
+  const s=k[0]==='a'&&SPECIAL[k.slice(2)];
+  if(k==='f:gender')return `<select data-k="${k}"><option value="">—</option>${[['Nam','Male'],['Nữ','Female'],['Khác','Other']].map(o=>`<option value="${o[0]}">${o[L==='vi'?0:1]}</option>`).join('')}</select>`;
+  if(k==='f:ok')return `<select data-k="${k}"><option value="">—</option><option value="Có">${L==='vi'?'Có':'Yes'}</option><option value="Không">${L==='vi'?'Không':'No'}</option></select>`;
+  if(k[0]==='f'||s?.type==='fill')return `<input data-k="${k}" maxlength="80">`;
+  if(s){const o=s.type==='tf'?['Đúng','Sai']:s.options;return o.map((x,n)=>`<label class="opt"><input type="radio" name="${k}" data-k="${k}" value="${s.type==='tf'?x:'ABCD'[n]+'. '+x}"> ${s.type==='tf'?(L==='vi'?x:['True','False'][n]):'ABCD'[n]+'. '+(L==='vi'?x:s.en[n])}</label>`).join('')}
+  return `<textarea data-k="${k}" maxlength="1000"></textarea>`;
+}
+function render(){
+  const v=L==='vi'?1:2,cell=n=>`<td>${FIELDS[n][v]}</td><td class="m" data-m="f:${FIELDS[n][0]}">${control('f:'+FIELDS[n][0])}</td>`;
+  let n=0;
+  $('exam').innerHTML=`<div class="sheet"><div class="dh"><b>BỆNH VIỆN THÀNH PHỐ<br>VIE ROLEPLAY</b><b>ĐỀ THI TUYỂN DỤNG NHÂN SỰ BỆNH VIỆN<br><span>Thời gian làm bài: 50 phút</span></b></div><span class="tag">ĐỀ THI CHÍNH THỨC</span>
+<table><tr><th colspan="3">KHAI BÁO THÔNG TIN THÍ SINH</th></tr><tr>${cell(0)}<td>Chữ ký giám khảo</td></tr><tr>${cell(1)}<td>(Giám khảo ghi rõ họ tên và chữ ký của bản thân)</td></tr><tr>${cell(2)}<td rowspan="4"></td></tr><tr>${cell(3)}</tr><tr>${cell(4)}</tr><tr>${cell(5)}</tr></table>
+${PARTS.map((p,x)=>`<h2>${L==='vi'?'PHẦN':'PART'} ${['I','II','III','IV'][x]}: ${L==='vi'?p[0]:p[1]}</h2>`+p[2].map(i=>`<div class="m" data-m="a:${i}"><p><b>${L==='vi'?'Câu':'Question'} ${++n}:</b> ${Q[i][v-1]}</p>${control('a:'+i)}</div>`).join('')).join('')}</div>`;
+  $('exam').querySelectorAll('[data-k]').forEach(e=>{const x=val(e.dataset.k);if(e.type==='radio')e.checked=e.value===x;else e.value=x;e.disabled=locked});
+  update();
+}
+function update(){
+  const miss=keys().filter(k=>!val(k).trim());
+  $('exam').querySelectorAll('[data-m]').forEach(e=>e.classList.toggle('miss',marked&&miss.includes(e.dataset.m)));
+  const n=ORDER.filter(i=>val('a:'+i).trim()).length;$('stat').textContent=`${n}/${ORDER.length}`;$('fill').style.width=n/ORDER.length*100+'%';
+  return miss;
+}
+$('exam').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||locked)return;bulk(k,e.target.value);d[k[0]][k.slice(2)]=e.target.value;save();update()});
+$('exam').addEventListener('focusin',e=>{const k=e.target.dataset.k;cur=k&&k[0]==='a'?ORDER.indexOf(+k.slice(2))+1:0});
+let pasted=0;
+$('exam').addEventListener('paste',()=>{pasted=Date.now();log('COPY_PASTE');say('COPY_PASTE')});
+// bàn phím điện thoại dán từ gợi ý clipboard thường không bắn sự kiện paste
+function bulk(k,v){if(k[0]==='a'&&v.length-val(k).length>=25&&Date.now()-pasted>500){log('BULK_INPUT',ORDER.indexOf(+k.slice(2))+1);say('BULK_INPUT')}}
+function picked(){const x=getSelection();if(page!=='app'||!x||x.isCollapsed)return 0;const p=[...$('exam').querySelectorAll('.m>p')].find(p=>x.containsNode(p,true));return p?ORDER.indexOf(+p.parentNode.dataset.m.slice(2))+1:0}
+document.addEventListener('copy',()=>{const q=picked();if(q&&log('COPY_QUESTION',q))say('COPY_QUESTION')});
+let timer,marks={};
+document.addEventListener('selectionchange',()=>{clearTimeout(timer);timer=setTimeout(()=>{const q=picked();if(q&&!(Date.now()-marks[q]<30000)){marks[q]=Date.now();if(log('SELECT_QUESTION',q))say('SELECT_QUESTION')}},800)});
+function log(type,q=cur){if(page!=='app'||locked||d.v.length>=100)return;const e={type,q,t:Date.now()};d.v.push(e);save();return e}
+const time=t=>new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
+// Từ/cụm từ luôn tô đỏ trong câu trả lời (sửa tùy ý)
+const AI_WORDS=[];
+T.vi.privacy+=' Bài thi được OpenAI API hỗ trợ đánh giá theo thang điểm 100; dấu hiệu AI chỉ mang tính tham khảo.';
+T.en.privacy+=' The exam is assessed using the OpenAI API on a 100-point scale; AI-use indicators are advisory only.';
+function draw(code,evaluation){
+  const W=1240,H=1754,M=80,pages=[];let c,g,y;
+  const add=()=>{c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textBaseline='top';pages.push(c);y=M};
+  const font=(s,b)=>g.font=`${b?'bold ':''}${s}px Arial`;
+  const wrap=(s,w)=>{const out=[];for(const para of String(s).split('\n')){let line='';for(const word of para.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width<=w){line=t;continue}if(line)out.push(line);line='';for(const ch of word){if(g.measureText(line+ch).width>w){out.push(line);line=''}line+=ch}}out.push(line)}return out};
+  const text=(s,{size=26,bold=false,color='#111',keep=0,hot=[]}={})=>{s=String(s).normalize('NFC');const low=s.toLowerCase(),red=Array(s.length).fill(false);
+    for(const h of hot){const k=String(h).normalize('NFC').toLowerCase().trim();if(k.length<2)continue;for(let i=low.indexOf(k);i>=0;i=low.indexOf(k,i+k.length))red.fill(true,i,i+k.length)}
+    font(size,bold);let pos=0;for(const l of wrap(s,W-2*M)){if(y+size*1.5+keep>H-110){add();font(size,bold)}const st=s.indexOf(l,pos);pos=st+l.length;
+      for(let a=0,b=1,x=M;a<l.length;a=b++){while(b<l.length&&red[st+b]===red[st+a])b++;const part=l.slice(a,b),w=g.measureText(part).width;if(red[st+a]){g.fillStyle='#ffd6d6';g.fillRect(x,y-3,w,size*1.35)}g.fillStyle=red[st+a]?'#c00000':color;g.fillText(part,x,y);x+=w}
+      y+=size*1.5}};
+  const box=(x,yy,w,h,s,bold)=>{g.strokeStyle='#111';g.lineWidth=2;g.strokeRect(x,yy,w,h);font(24,bold);g.fillStyle='#111';wrap(s,w-20).forEach((l,i)=>g.fillText(l,x+10,yy+12+i*34))};
+  add();g.textAlign='center';g.fillStyle='#111';font(28,true);
+  g.fillText('BỆNH VIỆN THÀNH PHỐ',300,y);g.fillText('VIE ROLEPLAY',300,y+40);
+  g.fillText('ĐỀ THI TUYỂN DỤNG',900,y);g.fillText('NHÂN SỰ BỆNH VIỆN',900,y+40);font(24);g.fillText('Thời gian làm bài: 50 phút',900,y+82);g.textAlign='left';
+  box(M,y+130,280,60,'ĐỀ THI CHÍNH THỨC',true);y+=230;
+  box(M,y,1080,60,'KHAI BÁO THÔNG TIN THÍ SINH',true);y+=60;
+  const side=['Chữ ký giám khảo','(Giám khảo ghi rõ họ tên và chữ ký của bản thân)'];let sy=0;
+  FIELDS.forEach(([k,label],i)=>{font(24);const h=24+34*Math.max(wrap(label,320).length,wrap(d.f[k]||'—',400).length,i<2?wrap(side[i],320).length:1);box(M,y,340,h,label);box(M+340,y,400,h,d.f[k]||'—');if(i<2)box(M+740,y,340,h,side[i]);if(i===2)sy=y;y+=h});
+  box(M+740,sy,340,y-sy,'');y+=30;text(`Mã bài: ${code}   •   Nộp lúc: ${time(Date.now())}`,{size:22});
+  let n=0;
+  if(evaluation){text(`KẾT QUẢ ĐÁNH GIÁ AI: ${Number(evaluation.score)||0}/100`,{size:30,bold:true,color:'#0a3a7a',keep:70});text(`Xếp loại: ${evaluation.grade||'Chờ giám khảo xác nhận'}`,{size:24,bold:true});text(`Nhận xét: ${evaluation.summary||'Chưa có nhận xét.'}`,{size:22});text(`Điểm thành phần: ${JSON.stringify(evaluation.rubric||{})}`,{size:20});y+=15}
+  PARTS.forEach((p,x)=>{y+=24;text(`PHẦN ${['I','II','III','IV'][x]}: ${p[0]}`,{size:30,bold:true,color:'#0a3a7a',keep:180});
+    for(const i of p[2]){y+=14;text(`Câu ${++n}: ${Q[i][0]}`,{bold:true,keep:45});const f=evaluation?.perQuestion?.find(x=>Number(x.q)===n);if(f){text(`Điểm câu: ${Number(f.score)||0}/${Number(f.max)||0}`,{size:21,color:'#0a3a7a'});if(f.aiConcern)text(`Dấu hiệu cần giám khảo xem xét: ${f.aiConcern}`,{size:20,color:'#c00000'})}text(val('a:'+i).trim()||'(Chưa trả lời)',{color:'#123b8c',hot:[...AI_WORDS,...(f?.phrases||[])]})}});
+  pages.forEach((p,i)=>{const q=p.getContext('2d');q.fillStyle='#555';q.font='22px Arial';q.textAlign='center';q.fillText(`EMS • BỆNH VIỆN THÀNH PHỐ | VIE ROLEPLAY — Trang ${i+1}/${pages.length}`,W/2,H-60)});
+  return pages.map(p=>p.toDataURL('image/jpeg',.85).split(',')[1]);
+}
+async function submit(auto){
+  if(sending)return;
+  if(!auto){
+    marked=true;if(update().length){armed=false;say('miss');$('exam').querySelector('.miss').scrollIntoView({block:'center'});return}
+    if(!armed){armed=true;$('send').textContent=T[L].confirm;return}
+  }
+  armed=false;
+  if(!API || API.indexOf('PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE')===0)return say('noapi');
+  sending=true;$('send').disabled=true;$('send').textContent=T[L].wait;
+  d.code||=`EMS-${new Date().getFullYear()}-${String(Math.floor(Math.random()*1e6)).padStart(6,'0')}`;save();
+  try{
+    const examItems=ORDER.map((i,n)=>({q:n+1,question:Q[i][0],answer:val('a:'+i),type:SPECIAL[i]?.type||'essay'}));
+    let evaluation=null;
+    try{
+      const c=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'check',id:d.id,items:examItems})});
+      const checked=await c.json();
+      if(checked.ok)evaluation=checked.evaluation||null;
+      else console.warn('AI grading unavailable; submission will continue for manual review:',checked.error||'UNKNOWN_AI_ERROR');
+    }catch(err){console.warn('AI evaluation request failed; submission will continue for manual review:',err)}
+    const report=d.v.map((v,i)=>`${i+1}. ${TYPES[v.type]} • Câu ${v.q||'?'} • ${time(v.t)}`).join('\\n');
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:d.id,code:d.code,info:d.f,count:d.v.length,report,evaluation,items:examItems,pages:draw(d.code,evaluation)})});
+    let submitted;
+    try{submitted=await r.json()}catch(parseError){throw new Error('Máy chủ không trả về JSON hợp lệ (HTTP '+r.status+'). Kiểm tra URL /exec và deployment Apps Script.')}
+    if(!r.ok || !submitted.ok)throw new Error((submitted&&submitted.error)||('HTTP '+r.status));
+    $('code').textContent=d.code;try{localStorage.removeItem(KEY)}catch{}
+    d=fresh();marked=locked=false;render();show('done');
+  }catch(err){
+    console.error('EMS submission failed:',err);
+    const detail=String(err&&err.message?err.message:err);
+    $('wtext').textContent=T[L].fail+'\\n\\nChi tiết: '+detail;
+    $('warn').hidden=false;
+  }
+  sending=false;$('send').disabled=false;$('send').textContent=T[L].send;
+}
+$('send').onclick=()=>submit(locked);
+$('check').onclick=()=>{marked=true;say(update().length?'miss':'full')};
+$('wclose').onclick=()=>$('warn').hidden=true;
+setInterval(()=>{if(page!=='app'||!d.end)return;const s=Math.max(0,Math.ceil((d.end-Date.now())/1000));
+  $('time').textContent=`⏱ ${String(s/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  if(!s&&!locked){locked=true;render();say('over');submit(true)}},500);
+function show(v){page=v;for(const x of ['home','app','done'])$('v-'+x).hidden=x!==v;
+  if(v==='app'&&!d.end){d.end=Date.now()+50*60*1000;d.durationVersion=50;save()}scrollTo(0,0)}
+function lang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);$('lang').textContent=L==='vi'?'EN':'VN';armed=false;render()}
+$('lang').onclick=()=>{L=L==='vi'?'en':'vi';lang()};
+document.addEventListener('click',e=>{const x=e.target.closest('[data-go]');if(x)show(x.dataset.go)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)away=log('TAB_SWITCH');else if(away){away=null;say('TAB_SWITCH')}});
+addEventListener('blur',()=>setTimeout(()=>{if(!document.hidden&&!document.hasFocus()&&log('PAGE_BLUR'))say('PAGE_BLUR')},300));
+addEventListener('keyup',e=>{if(e.key==='PrintScreen'&&log('SCREEN_CAPTURE_EVENT'))say('SCREEN_CAPTURE_EVENT')});
+lang();
+})();
+</script></body></html>
